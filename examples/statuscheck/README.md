@@ -13,6 +13,6 @@ go build -o statuscheck ./examples/statuscheck
 | --- | --- |
 | 0 | The report says `ok`. |
 | 1 | The report carries another verdict. See stdout for the exact value. |
-| 2 | The report could not be read or the result could not be written. |
+| 2 | Reading, decoding or writing returned an error. |
 
-Supply the file through a collection path you trust. The SDK reads claims and the caller owns freshness and attestation. Counters and missing keepalives have separate monitoring requirements upstream. The reason is producer-supplied text. Review it before forwarding the result outside the incident team.
+The shell can also report a signal when a downstream command closes its pipe. Supply the file through a collection path you trust. The SDK reads claims and the caller owns freshness and attestation. Counters and missing keepalives have separate monitoring requirements upstream. The reason is producer-supplied text. Review it before forwarding the result outside the incident team.
