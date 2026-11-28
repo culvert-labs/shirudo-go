@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -12,7 +13,9 @@ from pathlib import Path
 MODULE = "github.com/culvert-labs/shirudo-go"
 
 
-def download(consumer: Path, mirror: Path, tag: str, commit: str) -> dict:
+def download(
+    consumer: Path, mirror: Path, tag: str, commit: str
+) -> tuple[dict, dict[str, Path]]:
     consumer.mkdir()
     # Go's VCS downloader sees the canonical module URL. Git can reach only
     # the temporary file remote. Each consumer gets a fresh module cache.
@@ -50,17 +53,28 @@ def download(consumer: Path, mirror: Path, tag: str, commit: str) -> dict:
         )
     print(go("test", "-count=1", "-mod=readonly", MODULE + "/..."), end="")
     print(go("mod", "verify"), end="")
-    return {
+    files = {
+        ext: Path(result[key])
+        for ext, key in (("zip", "Zip"), ("mod", "GoMod"), ("info", "Info"))
+    }
+    hashes = {
         "module_hash": result["Sum"],
         "go_mod_hash": result["GoModSum"],
-        "zip_sha256": hashlib.sha256(Path(result["Zip"]).read_bytes()).hexdigest(),
+        **{
+            f"{ext}_sha256": hashlib.sha256(file.read_bytes()).hexdigest()
+            for ext, file in files.items()
+        },
     }
+    return hashes, files
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--tag", required=True, help="candidate module version, e.g. v0.1.0-rc.1"
+    )
+    parser.add_argument(
+        "--out", type=Path, help="new directory for the verified module ZIP and receipt"
     )
     args = parser.parse_args()
     # The Go command also checks canonical module versions and major-path compatibility.
@@ -88,16 +102,29 @@ def main() -> None:
                 raise ValueError("the existing tag names a different commit")
         else:
             subprocess.run(["git", "-C", mirror, "tag", args.tag, commit], check=True)
-        first = download(root / "one", mirror, args.tag, commit)
-        if first != download(root / "two", mirror, args.tag, commit):
+        first, files = download(root / "one", mirror, args.tag, commit)
+        second, _ = download(root / "two", mirror, args.tag, commit)
+        if first != second:
             raise ValueError(
                 "independent module downloads produced different checksums"
             )
-        print(
-            json.dumps(
-                {"module": MODULE, "tag": args.tag, "commit": commit, **first}, indent=2
-            )
+        receipt = json.dumps(
+            {"module": MODULE, "tag": args.tag, "commit": commit, **first}, indent=2
         )
+        print(receipt)
+        if args.out:
+            args.out.mkdir(parents=True)
+            proxy = args.out / "proxy" / MODULE / "@v"
+            proxy.mkdir(parents=True)
+            sums = []
+            for ext, file in files.items():
+                dest = proxy / f"{args.tag}.{ext}"
+                shutil.copyfile(file, dest)
+                sums.append(
+                    f"{first[ext + '_sha256']}  {dest.relative_to(args.out).as_posix()}\n"
+                )
+            (args.out / "release.json").write_bytes((receipt + "\n").encode("utf-8"))
+            (args.out / "SHA256SUMS").write_bytes("".join(sorted(sums)).encode("ascii"))
 
 
 if __name__ == "__main__":

@@ -23,14 +23,24 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # v6.1.0
         with:
           go-version: '1.26.11'
           cache: false
       - name: Resolve the candidate from two fresh consumers
         env:
-          TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.candidate_tag || 'v0.0.0-rehearsal' }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.candidate_tag }}
+          SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          python3 tools/release-check.py --tag "$TAG" | tee "$RUNNER_TEMP/module-release.txt"
+          if [[ -z "$TAG" && "$SOURCE_BRANCH" == release/v* ]]; then TAG="${SOURCE_BRANCH#release/}"; fi
+          python3 tools/release-check.py --tag "${TAG:-v0.0.0-rehearsal}" --out "$RUNNER_TEMP/module-release" | tee "$RUNNER_TEMP/module-release.txt"
           cat "$RUNNER_TEMP/module-release.txt" >> "$GITHUB_STEP_SUMMARY"
         shell: bash
+      - name: Retain the verified module candidate
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' || startsWith(github.head_ref, 'release/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: module-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/module-release/
+          if-no-files-found: error

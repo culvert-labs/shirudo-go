@@ -12,6 +12,8 @@ format and verdicts. [Upstream Shirudo](https://github.com/shirudo-dev/shirudo)
 
 ## Read a report
 
+For an exact candidate installation, see the [v0.1.0-rc.1 notes](docs/releases/v0.1.0-rc.1.md).
+
 In a Go module, install the development version with
 `go get github.com/culvert-labs/shirudo-go/status@main`. Pin the resolved
 pseudo-version in `go.mod` for reproducible builds.
