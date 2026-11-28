@@ -67,6 +67,7 @@ and use Shirudo's attestation tooling for verification.
 
 - [Design, discovery and roadmap](docs/decisions/0001-offline-summary.md)
 - [Cross-language compatibility and evidence](docs/conformance.md)
+- [Treeward inventory compatibility trial](docs/treeward-proposal.md)
 - [Monitoring a saved report](examples/statuscheck/README.md)
 - [Rehearsing and verifying a module release](docs/release.md)
 - [Coordinated roadmap and Rust onboarding](https://github.com/culvert-labs/shirudo-python/blob/main/docs/ecosystem.md)
