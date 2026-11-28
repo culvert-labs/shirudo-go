@@ -1,0 +1,30 @@
+name: Publish approved Go v0.1.0-rc.1 tag
+on:
+  push:
+    branches: [release-ops/go-v0.1.0-rc.1]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'culvert-labs/shirudo-go' && github.ref == 'refs/heads/release-ops/go-v0.1.0-rc.1'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create the approved immutable tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=culvert-labs/shirudo-go
+          sha=0d1131f7ae5325d63b439b49e76d21e4a50ed01d
+          tag=v0.1.0-rc.1
+          test "$(gh api "repos/$repo/git/commits/$sha" --jq '.sha')" = "$sha"
+          # POST can create an absent ref. A conflict leaves the existing ref intact.
+          if ! gh api --method POST "repos/$repo/git/refs" -f "ref=refs/tags/$tag" -f "sha=$sha" --silent; then
+            echo "Checking whether the approved tag already exists"
+          fi
+          actual=$(gh api "repos/$repo/git/ref/tags/$tag" --jq '.object.type + " " + .object.sha')
+          test "$actual" = "commit $sha"
+          echo "Published refs/tags/$tag at $sha" >> "$GITHUB_STEP_SUMMARY"
