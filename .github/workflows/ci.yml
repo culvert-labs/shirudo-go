@@ -29,7 +29,7 @@ jobs:
       - run: go test ./...
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          repository: KidCarmi/shirudo-python
+          repository: culvert-labs/shirudo-python
           ref: 68a8b41a53810c66e4bfbb38b43b4401e8a83256
           path: .python-reference
           persist-credentials: false
@@ -52,7 +52,7 @@ jobs:
       - run: go test ./status -run '^$' -fuzz '^FuzzParse$' -fuzztime=20s
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          repository: KidCarmi/shirudo-python
+          repository: culvert-labs/shirudo-python
           ref: 68a8b41a53810c66e4bfbb38b43b4401e8a83256
           path: .python-reference
           persist-credentials: false

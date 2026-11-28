@@ -3,7 +3,7 @@
 Use public issues and focused pull requests for this independent repository.
 For a behavior change, cite a producer revision and provide a test or an
 operator use case. Coordinate changes to shared expectations with the
-[Python project](https://github.com/KidCarmi/shirudo-python).
+[Python project](https://github.com/culvert-labs/shirudo-python).
 
 ## Verify a checkout
 

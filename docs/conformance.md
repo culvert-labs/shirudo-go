@@ -35,7 +35,7 @@ manifest and runs the Python side of the profile on Linux. To replay the
 originals offline after obtaining that checkout, set
 `SHIRUDO_CONFORMANCE_DIR` to its absolute `tests/fixtures` directory.
 Update the canonical vectors, projections and CI pins together.
-[Canonical profile](https://github.com/KidCarmi/shirudo-python/blob/68a8b41a53810c66e4bfbb38b43b4401e8a83256/docs/summary-conformance.md) ·
+[Canonical profile](https://github.com/culvert-labs/shirudo-python/blob/68a8b41a53810c66e4bfbb38b43b4401e8a83256/docs/summary-conformance.md) ·
 [local vectors](../testdata/conformance/summary-v1.json)
 
 Six genuine reports cover the upstream package before and after key
@@ -44,4 +44,4 @@ a signed no-op upatch load and unload. Their raw byte hashes are checked.
 The captured verdicts were `lsm-off` and `ok`. Additional cases are
 synthetic tests of the wire contract. Coverage of other verdicts, hardware
 TPMs and other producer revisions requires additional evidence.
-[Capture commands, artifacts, hashes and limitations](https://github.com/KidCarmi/shirudo-python/blob/68a8b41a53810c66e4bfbb38b43b4401e8a83256/docs/evidence.md)
+[Capture commands, artifacts, hashes and limitations](https://github.com/culvert-labs/shirudo-python/blob/68a8b41a53810c66e4bfbb38b43b4401e8a83256/docs/evidence.md)
