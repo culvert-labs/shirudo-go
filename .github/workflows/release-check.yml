@@ -1,0 +1,36 @@
+name: Module release rehearsal
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      candidate_tag:
+        description: Candidate Go module version
+        type: string
+        required: true
+        default: v0.0.0-rehearsal
+
+permissions:
+  contents: read
+
+jobs:
+  consumer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # v6.1.0
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Resolve the candidate from two fresh consumers
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.candidate_tag || 'v0.0.0-rehearsal' }}
+        run: |
+          python3 tools/release-check.py --tag "$TAG" | tee "$RUNNER_TEMP/module-release.txt"
+          cat "$RUNNER_TEMP/module-release.txt" >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
