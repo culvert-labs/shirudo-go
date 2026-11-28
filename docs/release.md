@@ -5,9 +5,13 @@ and run the check with Go, Git and Python 3.9+ available. The example
 version is a local candidate.
 
 ```sh
-python3 tools/release-check.py --tag v0.1.0-rc.1
+python3 tools/release-check.py --tag v0.1.0-rc.1 --out dist/module-candidate
 ```
 
+`--out` saves a file proxy containing the verified module `.zip`, `.mod` and
+`.info`, together with a JSON receipt and `SHA256SUMS` in a new directory.
+Manual and tag runs retain these files as an artifact. PRs whose source
+branch is named `release/v<version>` build and retain that version at the PR head.
 The script creates a temporary bare Git repository, checks any existing
 candidate tag against the selected commit and creates the tag there when
 needed. The working repository and public remote retain their original
