@@ -1,0 +1,292 @@
+{
+  "profile": "shirudo-status-summary-v1",
+  "upstream_commit": "dbdb125edbdf2cc83344669cd50f8c07d723668a",
+  "cases": [
+    {
+      "name": "operator",
+      "file": "upstream/operator.json",
+      "sha256": "2deb7a82b637a658b9011158998eb8395050025ccd7c6189472640c8624f15a1",
+      "want": {
+        "schema": 1,
+        "version_id": "dfa79b82b85c23c298cb78b14520da1434249bc97076fb1bbc5c18f46c4b88bd",
+        "host": "sdk-operator",
+        "status": "lsm-off",
+        "is_target": true,
+        "is_operator": true,
+        "reason": "LSM not attached, enforcement off"
+      }
+    },
+    {
+      "name": "target-boot",
+      "file": "upstream/target-boot.json",
+      "sha256": "81a0d63a37d24e1b635d299a7ca17f4450919abd5be24f89f0d387fc31224d33",
+      "want": {
+        "schema": 1,
+        "version_id": "80af8e321df57f0de3983ddffbb1f66bc78737bfea201f4d93c7afef3b27725d",
+        "host": "sdk-status",
+        "status": "ok",
+        "is_target": true,
+        "is_operator": false,
+        "reason": null
+      }
+    },
+    {
+      "name": "target-inventory",
+      "file": "upstream/target-inventory.json",
+      "sha256": "a13ce673c1eea2f1641d8801c5d7017307fcfef04dc05a4bbbfd8938506c624c",
+      "want": {
+        "schema": 1,
+        "version_id": "80af8e321df57f0de3983ddffbb1f66bc78737bfea201f4d93c7afef3b27725d",
+        "host": "sdk-status",
+        "status": "ok",
+        "is_target": true,
+        "is_operator": false,
+        "reason": null
+      }
+    },
+    {
+      "name": "target-loaded",
+      "file": "upstream/target-loaded.json",
+      "sha256": "7c594edd894cce8c5e9b40e7769f250e1b551d3ffdcfe6cf41d25bcdea6daf91",
+      "want": {
+        "schema": 1,
+        "version_id": "80af8e321df57f0de3983ddffbb1f66bc78737bfea201f4d93c7afef3b27725d",
+        "host": "sdk-status",
+        "status": "ok",
+        "is_target": true,
+        "is_operator": false,
+        "reason": null
+      }
+    },
+    {
+      "name": "target-unloaded",
+      "file": "upstream/target-unloaded.json",
+      "sha256": "bbe08d5c0cb2b3450d50c7dd61dd513a31fa5e572ba64b8410fa0b1cc8f6b362",
+      "want": {
+        "schema": 1,
+        "version_id": "80af8e321df57f0de3983ddffbb1f66bc78737bfea201f4d93c7afef3b27725d",
+        "host": "sdk-status",
+        "status": "ok",
+        "is_target": true,
+        "is_operator": false,
+        "reason": null
+      }
+    },
+    {
+      "name": "uninitialized",
+      "file": "upstream/uninitialized.json",
+      "sha256": "ac3fa24c138b3e19ec829644742a1a6816162f9ca0673b9413be46d89a25ff6d",
+      "want": {
+        "schema": 1,
+        "version_id": "dfa79b82b85c23c298cb78b14520da1434249bc97076fb1bbc5c18f46c4b88bd",
+        "host": "sdk-uninitialized",
+        "status": "lsm-off",
+        "is_target": false,
+        "is_operator": false,
+        "reason": "LSM not attached, enforcement off"
+      }
+    },
+    {
+      "name": "minimal",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "want": {
+        "schema": 1,
+        "version_id": "build",
+        "host": "node",
+        "status": "ok",
+        "is_target": false,
+        "is_operator": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "unicode-and-unknown-verdict",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"edge-\\ud83d\\udee1\",\"status\":\"next-verdict\",\"is_target\":true,\"is_operator\":false,\"reason\":\"\",\"extra\":[{\"depth\":[null,false,0,1.5,{}]}]}",
+      "want": {
+        "schema": 1,
+        "version_id": "build",
+        "host": "edge-\ud83d\udee1",
+        "status": "next-verdict",
+        "is_target": true,
+        "is_operator": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "literal-replacement-character",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"\\ufffd\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "want": {
+        "schema": 1,
+        "version_id": "build",
+        "host": "\ufffd",
+        "status": "ok",
+        "is_target": false,
+        "is_operator": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "escaped-field-name",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"h\\u006fst\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "want": {
+        "schema": 1,
+        "version_id": "build",
+        "host": "node",
+        "status": "ok",
+        "is_target": false,
+        "is_operator": true,
+        "reason": null
+      }
+    },
+    {
+      "name": "missing-schema",
+      "text": "{\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-version_id",
+      "text": "{\"schema\":1,\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-host",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-status",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-is_target",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-is_operator",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "missing-reason",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-schema",
+      "text": "{\"schema\":true,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-host",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":null,\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-version_id",
+      "text": "{\"schema\":1,\"version_id\":0,\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-status",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":false,\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-is_operator",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":1,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-is_target",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":\"true\",\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "wrong-type-reason",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":[]}",
+      "error": "invalid"
+    },
+    {
+      "name": "decimal-schema",
+      "text": "{\"schema\":1.0,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "exponent-schema",
+      "text": "{\"schema\":1e0,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "unsupported-schema",
+      "text": "{\"schema\":2}",
+      "error": "unsupported_schema"
+    },
+    {
+      "name": "large-unsupported-schema",
+      "text": "{\"schema\":99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999}",
+      "error": "unsupported_schema"
+    },
+    {
+      "name": "duplicate-at-root",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"host\":\"other\"}",
+      "error": "invalid"
+    },
+    {
+      "name": "escaped-duplicate-in-extension",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"extra\":{\"a\":0,\"\\u0061\":1}}",
+      "error": "invalid"
+    },
+    {
+      "name": "case-sensitive-member",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"Host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "nonfinite-literal",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"extra\":NaN}",
+      "error": "invalid"
+    },
+    {
+      "name": "trailing-document",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null} {}",
+      "error": "invalid"
+    },
+    {
+      "name": "top-level-array",
+      "text": "[]",
+      "error": "invalid"
+    },
+    {
+      "name": "lone-high-surrogate",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"\\ud800\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null}",
+      "error": "invalid"
+    },
+    {
+      "name": "lone-low-surrogate-in-extension",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"extra\":{\"\\udfff\":0}}",
+      "error": "invalid"
+    },
+    {
+      "name": "over-depth",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"extra\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+      "error": "limit"
+    },
+    {
+      "name": "over-integer-budget",
+      "text": "{\"schema\":1,\"version_id\":\"build\",\"host\":\"node\",\"status\":\"ok\",\"is_target\":false,\"is_operator\":true,\"reason\":null,\"extra\":999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999}",
+      "error": "limit"
+    },
+    {
+      "name": "bad-utf8",
+      "hex": "7b22736368656d61223a312c2276657273696f6e5f6964223a226275696c64222c22686f7374223a226eff6465222c22737461747573223a226f6b222c2269735f746172676574223a66616c73652c2269735f6f70657261746f72223a747275652c22726561736f6e223a6e756c6c7d",
+      "error": "invalid"
+    },
+    {
+      "name": "utf8-bom",
+      "hex": "efbbbf7b22736368656d61223a312c2276657273696f6e5f6964223a226275696c64222c22686f7374223a226e6f6465222c22737461747573223a226f6b222c2269735f746172676574223a66616c73652c2269735f6f70657261746f72223a747275652c22726561736f6e223a6e756c6c7d",
+      "error": "invalid"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        go: ["1.26.x", "1.27.x"]
+    runs-on: ${{ matrix.os }}
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # v6.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: culvert-labs/shirudo-python
+          ref: 68a8b41a53810c66e4bfbb38b43b4401e8a83256
+          path: .python-reference
+          persist-credentials: false
+      - name: Read the six original upstream reports
+        env:
+          SHIRUDO_CONFORMANCE_DIR: ${{ github.workspace }}/.python-reference/tests/fixtures
+        run: go test -count=1 ./status -run TestSharedConformance
+
+  verification:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # v6.1.0
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: go test -race ./...
+      - run: go test ./status -run '^$' -fuzz '^FuzzParse$' -fuzztime=20s
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: culvert-labs/shirudo-python
+          ref: 68a8b41a53810c66e4bfbb38b43b4401e8a83256
+          path: .python-reference
+          persist-credentials: false
+      - name: Compare the vendored vectors and base report with their canonical bytes
+        run: |
+          cmp testdata/conformance/summary-v1.json .python-reference/tests/fixtures/summary-v1.json
+          cmp testdata/conformance/upstream/uninitialized.json .python-reference/tests/fixtures/upstream/uninitialized.json
+      - name: Benchmark both entry points on the six original reports
+        env:
+          SHIRUDO_CONFORMANCE_DIR: ${{ github.workspace }}/.python-reference/tests/fixtures
+        run: go test ./status -run '^$' -bench . -benchmem
+      - name: Replay the same profile with the Python reader
+        working-directory: .python-reference
+        run: python3 -m unittest tests.test_conformance -v
