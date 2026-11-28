@@ -1,0 +1,10 @@
+{
+  "module": "github.com/culvert-labs/shirudo-go",
+  "tag": "v0.1.0-rc.1",
+  "commit": "0d1131f7ae5325d63b439b49e76d21e4a50ed01d",
+  "module_hash": "h1:l0ec81qsDL9/6qcxP3K+73o6yWxhfMKocnGSNkqjpxw=",
+  "go_mod_hash": "h1:GufCTPWUeJPBEBShWnughnlIoXo6XEehonWFqYSDZXY=",
+  "zip_sha256": "05f87a7297cc4c00e0ddbe6aed516d9fd18052695a6592ce9b3cbf2576e63f10",
+  "mod_sha256": "7ea0314f4000087f8c3e7127ce98b7ca63f714b6e829dc133315a8e5cd4dacaa",
+  "info_sha256": "64f427b95698020d2aa375d4bad1d36d46daab4702a2c1f91741a0d038c0ef1b"
+}

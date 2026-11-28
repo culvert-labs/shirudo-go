@@ -1,0 +1,13 @@
+{
+  "repository": "shirudo-go",
+  "source": "0d1131f7ae5325d63b439b49e76d21e4a50ed01d",
+  "workflow_url": "https://github.com/culvert-labs/shirudo-go/actions/runs/46115915348",
+  "artifact_id": 15251417670,
+  "archive_sha256": "sha256:42b51b35d290c11c9eda59cfa83561b04488b044a661c5c8310d8929ecc74f05",
+  "expires_at": "2027-02-26T06:17:31Z",
+  "files": [
+    "05f87a7297cc4c00e0ddbe6aed516d9fd18052695a6592ce9b3cbf2576e63f10  proxy/github.com/culvert-labs/shirudo-go/@v/v0.1.0-rc.1.zip",
+    "64f427b95698020d2aa375d4bad1d36d46daab4702a2c1f91741a0d038c0ef1b  proxy/github.com/culvert-labs/shirudo-go/@v/v0.1.0-rc.1.info",
+    "7ea0314f4000087f8c3e7127ce98b7ca63f714b6e829dc133315a8e5cd4dacaa  proxy/github.com/culvert-labs/shirudo-go/@v/v0.1.0-rc.1.mod"
+  ]
+}
